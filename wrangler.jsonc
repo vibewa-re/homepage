@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "vibeware-homepage",
+  "compatibility_date": "2026-12-24",
+  "build": { "command": "bun run build" },
+  "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "vibewa.re", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

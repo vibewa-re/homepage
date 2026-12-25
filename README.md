@@ -27,9 +27,19 @@ Each list is shown in the order given. Both variables are required.
 
 In `.env`, `PROJECTS` is wrapped in single quotes, so write apostrophes in it as `’`.
 
+## Discord preview
+
+`build.js` also writes a [component embed](https://docs.discord.com/developers/link-previews/component-embeds) with the first three projects and everyone in `PEOPLE`. Discord caches previews for about 30 minutes; add `?v=2` to the link to see a change sooner, or use the [Embed Debugger](https://discord.com/developers/embeds). Other sites use the Open Graph tags in `index.html`.
+
 ## Deploy
 
-Set `PROJECTS` and `PEOPLE` on the host, with `bun run build` as the build command and `dist` as the output directory.
+The site is a Cloudflare Worker that serves `dist/` at [vibewa.re](https://vibewa.re), configured in `wrangler.jsonc`.
+
+```sh
+npx wrangler deploy
+```
+
+This builds first, using the `PROJECTS` and `PEOPLE` in your local `.env`, so check they're current. Pushing to GitHub doesn't deploy.
 
 ## Files
 
