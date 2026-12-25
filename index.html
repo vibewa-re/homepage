@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibeware</title>
+<meta name="description" content="Vibed software.">
+<link rel="icon" href="img/favicon.ico" sizes="32x32">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="plate.js"></script>
+</head>
+<body>
+
+<header>
+  <img src="img/symbol.svg" width="74" height="30" alt="">
+  <a href="https://github.com/vibewa-re">GitHub</a>
+</header>
+
+<main>
+  <h1 class="plate"><span>VIBEWARE</span><canvas aria-hidden="true"></canvas></h1>
+
+  <section class="projects">
+    <h2>Projects</h2>
+    <ul>
+      {{projects}}
+    </ul>
+  </section>
+
+  <section class="people">
+    <h2>People</h2>
+    <p class="links">
+      {{people}}
+    </p>
+  </section>
+</main>
+
+</body>
+</html>

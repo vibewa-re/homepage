@@ -1,0 +1,172 @@
+@font-face {
+  font-family: "Jersey 10";
+  src: url("fonts/jersey-10.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --ink: #111;
+  --grey: #6b6b6b;
+  --gutter: 40px;
+  --header: 86px;
+  /* How much of the page below the plate shows before scrolling: about three projects. */
+  --peek: 156px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* One font pixel is 75/1400 em: at 18.6667px each lands on one screen pixel. */
+body {
+  font: 18.6667px / 28px "Jersey 10", monospace;
+  letter-spacing: 1px;
+  color: var(--ink);
+  background: #fff;
+}
+
+h1, h2 {
+  font-size: inherit;
+  font-weight: 400;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+img {
+  display: block;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--header);
+  padding: 8px var(--gutter) 0;
+}
+
+main {
+  display: grid;
+  grid-template:
+    max(240px, 100svh - var(--header) - var(--peek)) minmax(var(--peek), auto)
+    / minmax(max-content, 1fr) minmax(0, max-content);
+}
+
+.plate {
+  grid-column: 1 / -1;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pan-y;
+}
+
+.plate span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  font-size: clamp(74.6667px, 12vw, 224px);
+  letter-spacing: 0;
+}
+
+.plate.live span {
+  opacity: 0;
+}
+
+.plate canvas {
+  position: absolute;
+  inset: 0 auto auto 0;
+  image-rendering: pixelated;
+}
+
+.plate:not(.live) canvas {
+  visibility: hidden;
+}
+
+section {
+  padding: 32px var(--gutter) 40px;
+}
+
+section p {
+  color: var(--grey);
+}
+
+.projects ul {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  column-gap: 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.projects li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.projects a {
+  justify-self: start;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.links a {
+  color: var(--ink);
+}
+
+/* Descriptions move under the names. */
+@media (max-width: 1100px) {
+  :root {
+    --peek: 230px;
+  }
+
+  .projects ul {
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+  }
+}
+
+/* People moves under the projects. */
+@media (max-width: 760px) {
+  :root {
+    --gutter: 20px;
+    --header: 70px;
+    --peek: 268px;
+  }
+
+  header {
+    padding-top: 0;
+  }
+
+  main {
+    grid-template: max(240px, 100svh - var(--header) - var(--peek)) auto auto / minmax(0, 1fr);
+  }
+
+  section {
+    padding-block: 12px 24px;
+  }
+}
