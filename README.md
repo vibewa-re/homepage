@@ -1,0 +1,40 @@
+# Vibeware homepage
+
+A single static page. The wordmark is a WebGL 2 sand simulation: move the pointer to rake it, press and hold to vibrate it.
+
+## Build
+
+Needs [Bun](https://bun.sh). There are no dependencies to install.
+
+```sh
+cp .env.example .env   # then fill it in
+bun run build          # writes dist/
+npx serve dist         # preview, needs Node
+```
+
+`index.html` is a template, so open the built page in `dist/` rather than the one in the root.
+
+## Projects and people
+
+Both lists come from environment variables and are written into the page at build time. Rebuild after changing them.
+
+| Variable | Format |
+| --- | --- |
+| `PROJECTS` | JSON array of `{"name", "url", "description"}`. The name links to `url`. |
+| `PEOPLE` | Comma-separated GitHub usernames. |
+
+Each list is shown in the order given. Both variables are required.
+
+In `.env`, `PROJECTS` is wrapped in single quotes, so write apostrophes in it as `’`.
+
+## Deploy
+
+Set `PROJECTS` and `PEOPLE` on the host, with `bun run build` as the build command and `dist` as the output directory.
+
+## Files
+
+- `index.html`, `style.css`: the page
+- `plate.js`: the sand simulation
+- `build.js`: fills in the template and copies everything to `dist/`. New top-level files need adding to `ASSETS` in it.
+
+The font is [Jersey 10](https://github.com/scfried/soft-type-jersey), under the [SIL Open Font License](fonts/OFL.txt).
