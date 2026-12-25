@@ -29,7 +29,7 @@ In `.env`, `PROJECTS` is wrapped in single quotes, so write apostrophes in it as
 
 ## Discord preview
 
-`build.js` also writes a [component embed](https://docs.discord.com/developers/link-previews/component-embeds) with the first three projects and everyone in `PEOPLE`. Discord caches previews for about 30 minutes; add `?v=2` to the link to see a change sooner, or use the [Embed Debugger](https://discord.com/developers/embeds). Other sites use the Open Graph tags in `index.html`.
+`build.js` also writes a [component embed](https://docs.discord.com/developers/link-previews/component-embeds) with everyone in `PEOPLE`. Discord caches previews for about 30 minutes; add `?v=2` to the link to see a change sooner, or use the [Embed Debugger](https://discord.com/developers/embeds). Other sites use the Open Graph tags in `index.html`.
 
 ## Deploy
 
