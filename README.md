@@ -45,6 +45,7 @@ This builds first, using the `PROJECTS` and `PEOPLE` in your local `.env`, so ch
 
 - `index.html`, `style.css`: the page
 - `plate.js`: the sand simulation
+- `tokens.js`: the count of tokens used today, from [Tokenware](https://github.com/vibewa-re/tokenware)
 - `build.js`: fills in the template and copies everything to `dist/`. New top-level files need adding to `ASSETS` in it.
 
 The font is [Jersey 10](https://github.com/scfried/soft-type-jersey), under the [SIL Open Font License](fonts/OFL.txt).

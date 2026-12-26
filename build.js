@@ -3,7 +3,7 @@
 
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
-const ASSETS = ["style.css", "plate.js", "fonts", "img"];
+const ASSETS = ["style.css", "plate.js", "tokens.js", "fonts", "img"];
 const SITE = "https://vibewa.re";
 
 function fail(message) {

@@ -58,8 +58,39 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 32px;
   height: var(--header);
   padding: 8px var(--gutter) 0;
+}
+
+.tokens {
+  margin-left: auto;
+  color: var(--grey);
+  text-align: right;
+}
+
+.tokens .number {
+  color: var(--ink);
+}
+
+/* As wide as the widest digit, so the number holds still while it counts. */
+.digit {
+  display: inline-block;
+  width: 9px;
+  height: 28px;
+  overflow: hidden;
+  vertical-align: top;
+  text-align: center;
+}
+
+.digit span {
+  display: block;
+}
+
+/* The digit rolling out, while tokens.js moves both up. */
+.digit [data-old]::before {
+  content: attr(data-old);
+  display: block;
 }
 
 main {
@@ -159,7 +190,13 @@ section p {
   }
 
   header {
+    gap: 20px;
     padding-top: 0;
+  }
+
+  /* The number goes above its label. */
+  .tokens .number {
+    display: block;
   }
 
   main {
