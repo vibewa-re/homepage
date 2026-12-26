@@ -25,7 +25,7 @@ Both lists come from environment variables and are written into the page at buil
 
 Each list is shown in the order given. Both variables are required.
 
-In `.env`, `PROJECTS` is wrapped in single quotes, so write apostrophes in it as `’`.
+In `.env`, `PROJECTS` is wrapped in backticks so that descriptions can contain apostrophes.
 
 ## Discord preview
 
